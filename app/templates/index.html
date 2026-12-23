@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>My Work Assistant AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main class="auth-page" id="auth-page" hidden>
+      <div class="auth-intro">
+        <p class="eyebrow">MY WORK ASSISTANT AI</p>
+        <h1>Your work, in one place.</h1>
+        <p>A temporary workspace for planning your day and following through.</p>
+      </div>
+      <form class="auth-form" id="auth-form">
+        <h2>Sign in</h2>
+        <p>New here? Create an account to get started.</p>
+        <label class="form-field"><span>Username</span><input name="username" autocomplete="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.\-]+" required></label>
+        <label class="form-field"><span>Password</span><input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+        <p class="field-help">Use 3-40 letters, numbers, dots, underscores or hyphens for your username and at least 8 characters for your password.</p>
+        <div class="auth-actions"><button class="primary-button" type="submit" value="login">Sign in</button><button class="secondary-button" type="submit" value="register">Create account</button></div>
+        <p class="form-message" id="auth-status" role="status" aria-live="polite"></p>
+        <p class="auth-note">Accounts and records are temporary and are erased when the server restarts. This app is for local use only.</p>
+      </form>
+    </main>
+    <header class="topbar" id="app-topbar" hidden>
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <a class="brand" href="#dashboard" aria-label="My Work Assistant AI home">
+        <span class="brand-mark" aria-hidden="true">MW</span>
+        <span class="brand-name">My Work Assistant <span>AI</span></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="privacy-chip">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          Session-only workspace
+        </span>
+        <span id="signed-in-user" data-i18n-ignore></span>
+        <button class="secondary-button" id="sign-out" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-heading">
+          <p class="sidebar-kicker">PERSONAL WORKSPACE</p>
+          <p class="sidebar-caption">Your work, in one place</p>
+        </div>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="#dashboard" data-route="dashboard">
+            <span class="nav-index" aria-hidden="true">01</span>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="#assistant" data-route="assistant">
+            <span class="nav-index" aria-hidden="true">02</span>
+            <span>AI Work Assistant</span>
+          </a>
+          <a class="nav-link" href="#tasks" data-route="tasks">
+            <span class="nav-index" aria-hidden="true">03</span>
+            <span>My Tasks</span>
+          </a>
+          <a class="nav-link" href="#planner" data-route="planner">
+            <span class="nav-index" aria-hidden="true">04</span>
+            <span>My Planner</span>
+          </a>
+          <a class="nav-link" href="#calendar" data-route="calendar">
+            <span class="nav-index" aria-hidden="true">05</span>
+            <span>Calendar &amp; Leave</span>
+          </a>
+          <a class="nav-link" href="#meetings" data-route="meetings">
+            <span class="nav-index" aria-hidden="true">06</span>
+            <span>Meetings</span>
+          </a>
+          <a class="nav-link" href="#operational-plan" data-route="operational-plan">
+            <span class="nav-index" aria-hidden="true">07</span>
+            <span>Operational Plan</span>
+          </a>
+          <a class="nav-link" href="#reports" data-route="reports">
+            <span class="nav-index" aria-hidden="true">08</span>
+            <span>Reports &amp; Documents</span>
+          </a>
+          <a class="nav-link" href="#productivity" data-route="productivity">
+            <span class="nav-index" aria-hidden="true">09</span>
+            <span>My Productivity</span>
+          </a>
+          <a class="nav-link" href="#settings" data-route="settings">
+            <span class="nav-index" aria-hidden="true">10</span>
+            <span>Settings</span>
+          </a>
+          <a class="nav-link" href="#help" data-route="help">
+            <span class="nav-index" aria-hidden="true">?</span>
+            <span>Help</span>
+          </a>
+        </nav>
+        <section class="session-note" aria-labelledby="session-note-title">
+          <span class="session-note-mark" aria-hidden="true">i</span>
+          <div>
+            <h2 id="session-note-title">Your data is temporary</h2>
+            <p>Records stay in this running session and are cleared when the server restarts.</p>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-content" id="main-content" tabindex="-1">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow" id="view-eyebrow">YOUR WORKSPACE</p>
+            <h1 id="view-title" aria-live="polite">Dashboard</h1>
+            <p class="page-description" id="view-description">
+              A clear starting point for your workday. Your dashboard will use your actual session data.
+            </p>
+          </div>
+          <p class="api-status" id="api-status" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="api-status-label">Checking application connection</span>
+          </p>
+        </div>
+
+        <section class="empty-panel" id="placeholder-view" aria-labelledby="panel-title">
+          <div class="empty-panel-accent" aria-hidden="true"></div>
+          <p class="panel-label" id="panel-label">A thoughtful workspace</p>
+          <h2 id="panel-title">Built around your real work</h2>
+          <p class="panel-copy" id="panel-copy">
+            This application is being developed one module at a time. No sample tasks, activity counts, or productivity
+            scores are shown as if they were yours.
+          </p>
+          <p class="stage-note" id="stage-note">
+            Dashboard and task records are kept only in this running server session.
+          </p>
+        </section>
+
+        <section class="assistant-view" id="assistant-view" hidden aria-label="AI work assistant">
+          <div class="module-notice">
+            AI responses are suggestions based on relevant records in this session. They are not verified facts and
+            cannot change your records. Conversations exist only in this page and disappear when it is cleared or closed.
+          </div>
+          <section class="assistant-card" aria-label="Chat with your work assistant">
+            <div class="chat-transcript" id="chat-transcript" role="log" aria-live="polite" aria-relevant="additions">
+              <p class="chat-empty" id="chat-empty">
+                Ask about your tasks, deadlines, schedule, meetings, leave, or operational activities.
+              </p>
+            </div>
+            <div class="chat-suggestions" role="group" aria-label="Suggested questions">
+              <button type="button" class="suggestion-chip" data-prompt="Help me organise my work for today.">
+                Plan today's work
+              </button>
+              <button type="button" class="suggestion-chip" data-prompt="Which tasks should I prioritise?">
+                Prioritise my tasks
+              </button>
+              <button type="button" class="suggestion-chip" data-prompt="What deadlines do I have next week?">
+                Check next week's deadlines
+              </button>
+              <button type="button" class="suggestion-chip" data-prompt="Help me prepare an agenda for my next meeting.">
+                Prepare a meeting agenda
+              </button>
+            </div>
+            <form class="chat-form" id="chat-form">
+              <label class="form-field" for="chat-input">
+                <span>Your message</span>
+                <textarea id="chat-input" name="message" rows="3" maxlength="4000" required
+                  placeholder="Describe what you need help with…"></textarea>
+              </label>
+              <div class="chat-form-actions">
+                <button class="primary-button" id="chat-send" type="submit">Send message</button>
+                <button class="secondary-button" id="chat-clear" type="button">Clear conversation</button>
+              </div>
+            </form>
+            <p class="form-message" id="chat-status" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+
+        <section class="planner-view" id="planner-view" hidden aria-label="Work planner">
+          <div class="module-notice">
+            AI schedules are proposals only. Review and edit every block, then select Approve schedule to add it to this
+            running session. Meetings, recorded leave, holidays, and working hours are checked when available.
+          </div>
+          <div class="planner-toolbar">
+            <label class="form-field planner-date-field" for="planner-date">
+              <span>Selected date</span>
+              <input id="planner-date" name="date" type="date">
+            </label>
+            <div class="planner-view-controls" role="group" aria-label="Planner view">
+              <button class="view-switch-button" type="button" data-planner-view="day" aria-pressed="true">Day</button>
+              <button class="view-switch-button" type="button" data-planner-view="week" aria-pressed="false">Week</button>
+              <button class="view-switch-button" type="button" data-planner-view="month" aria-pressed="false">Month</button>
+            </div>
+            <div class="planner-date-controls">
+              <button class="secondary-button" id="planner-previous" type="button" aria-label="Previous planner period">Previous</button>
+              <button class="secondary-button" id="planner-next" type="button" aria-label="Next planner period">Next</button>
+            </div>
+            <button class="primary-button" id="planner-generate" type="button">Generate daily AI proposal</button>
+            <button class="secondary-button" id="planner-generate-week" type="button">Generate weekly AI proposal</button>
+          </div>
+          <p>Weekly proposals cover the next five configured working days on or after the selected date.</p>
+          <p class="planner-availability" id="planner-availability" role="status" aria-live="polite"></p>
+          <a class="planner-settings-link" id="planner-settings-link" href="#settings" hidden>
+            Set working hours and days in Settings
+          </a>
+          <p class="planner-status" id="planner-status" role="status" aria-live="polite"></p>
+          <section class="planner-conflicts" aria-labelledby="planner-conflicts-title">
+            <h2 id="planner-conflicts-title">Task conflicts</h2>
+            <p>Review overlaps in the selected period. Tasks without times are treated as potentially occupying their full date range.</p>
+            <p id="planner-conflicts-status" role="status" aria-live="polite">Loading task conflicts…</p>
+            <ul id="planner-conflicts-list" class="planner-conflicts-list"></ul>
+            <a href="#tasks">Review tasks in My Tasks</a>
+          </section>
+          <p class="visually-hidden" id="planner-drag-help">
+            Drag a schedule block onto another block on the same date to swap times. Use the start-time field and
+            Update time button as a keyboard-accessible alternative.
+          </p>
+          <section class="planner-schedule" id="planner-schedule" aria-label="Scheduled work">
+            <div class="planner-schedule-list" id="planner-schedule-list"></div>
+            <p class="empty-message" id="planner-empty" hidden>No schedule blocks are recorded for this period.</p>
+          </section>
+          <section class="planner-proposal" id="planner-proposal" hidden aria-labelledby="planner-proposal-title">
+            <div class="planner-proposal-heading">
+              <div>
+                <p class="eyebrow">REVIEW BEFORE APPLYING</p>
+                <h2 id="planner-proposal-title">Proposed schedule</h2>
+              </div>
+              <span class="source-tag">AI suggestion · Not applied</span>
+            </div>
+            <p class="planner-proposal-summary" id="planner-proposal-summary"></p>
+            <div class="planner-proposal-blocks" id="planner-proposal-blocks"></div>
+            <section aria-labelledby="proposal-conflicts-title">
+              <h3 id="proposal-conflicts-title">Proposal conflicts</h3>
+              <p>Preview checks the edited block against saved proposal times. Update the block to save your change.</p>
+              <p id="proposal-conflicts-status" role="status" aria-live="polite"></p>
+              <ul id="proposal-conflicts-list"></ul>
+            </section>
+            <section class="planner-unscheduled" id="planner-unscheduled" hidden aria-label="Tasks not included">
+              <h3>Not included in this proposal</h3>
+              <ul id="planner-unscheduled-list"></ul>
+            </section>
+            <p class="planner-proposal-status" id="planner-proposal-status" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="primary-button" id="planner-approve" type="button">Approve schedule</button>
+              <button class="secondary-button" id="planner-discard" type="button">Discard proposal</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="calendar-view" id="calendar-view" hidden aria-label="Calendar and leave">
+          <div class="module-notice">
+            Calendar records and uploaded holiday rows are temporary and are cleared when the server restarts.
+            Holiday sources are recorded as provided by you; the application does not independently verify them.
+          </div>
+          <div class="calendar-toolbar">
+            <label class="form-field calendar-date-field">
+              <span>Selected date</span>
+              <input id="calendar-date" name="date" type="date">
+            </label>
+            <div class="planner-view-controls" role="group" aria-label="Calendar view">
+              <button class="view-switch-button" type="button" data-calendar-view="day" aria-pressed="false">Day</button>
+              <button class="view-switch-button" type="button" data-calendar-view="week" aria-pressed="true">Week</button>
+              <button class="view-switch-button" type="button" data-calendar-view="month" aria-pressed="false">Month</button>
+            </div>
+            <div class="planner-date-controls">
+              <button class="secondary-button" id="calendar-previous" type="button" aria-label="Previous calendar period">Previous</button>
+              <button class="secondary-button" id="calendar-next" type="button" aria-label="Next calendar period">Next</button>
+            </div>
+            <div class="calendar-actions">
+              <button class="primary-button" id="calendar-add-event" type="button">Add appointment or event</button>
+              <button class="secondary-button" id="calendar-add-leave" type="button">Record leave or day off</button>
+            </div>
+          </div>
+          <p class="calendar-status" id="calendar-status" role="status" aria-live="polite"></p>
+          <section class="calendar-card" aria-labelledby="calendar-period-title">
+            <div class="calendar-card-heading">
+              <h2 id="calendar-period-title">Calendar</h2>
+              <p id="calendar-range-label"></p>
+            </div>
+            <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Calendar dates"></div>
+            <p class="calendar-empty empty-message" id="calendar-empty" hidden>
+              No records fall in this period. Add an event or adjust the selected date.
+            </p>
+            <ul class="calendar-event-list" id="calendar-event-list" aria-label="Events in this period"></ul>
+          </section>
+          <section class="calendar-card" aria-labelledby="leave-balance-title">
+            <div class="calendar-card-heading">
+              <div>
+                <p class="eyebrow">TIME AWAY</p>
+                <h2 id="leave-balance-title">Annual leave balance</h2>
+              </div>
+              <p class="leave-balance-summary" id="leave-balance-summary" role="status"></p>
+            </div>
+            <p class="section-description" id="leave-balance-help">
+              Annual leave days are counted against your configured working days and applicable public holidays.
+            </p>
+            <ul class="leave-record-list" id="leave-record-list"></ul>
+            <p class="empty-message" id="leave-empty" hidden>No leave overlaps this calendar period.</p>
+          </section>
+          <section class="calendar-card" aria-labelledby="bridge-suggestions-title">
+            <div class="calendar-card-heading">
+              <div>
+                <p class="eyebrow">OPTIONAL IDEAS</p>
+                <h2 id="bridge-suggestions-title">Bridge-day suggestions</h2>
+              </div>
+              <span class="source-tag">Based on recorded holidays</span>
+            </div>
+            <p class="section-description">
+              Suggestions never create leave. Review availability and record any time off yourself.
+            </p>
+            <ul class="bridge-suggestion-list" id="bridge-suggestion-list"></ul>
+            <p class="empty-message" id="bridge-empty" hidden>
+              No free adjacent working days were found from the recorded holidays and current commitments.
+            </p>
+          </section>
+          <section class="calendar-card" aria-labelledby="holiday-records-title">
+            <div class="calendar-card-heading">
+              <div>
+                <p class="eyebrow">SOURCES SHOWN</p>
+                <h2 id="holiday-records-title">Public holiday records</h2>
+              </div>
+              <button class="secondary-button" id="calendar-add-holiday" type="button">Add public holiday</button>
+            </div>
+            <p class="section-description">
+              Add dates manually or import a CSV with date, name, country, region, and source columns.
+              Imported information is user-provided and not independently verified.
+            </p>
+            <form class="holiday-import-form" id="holiday-import-form">
+              <label class="form-field" for="holiday-import-file">
+                <span>Import holiday CSV</span>
+                <input id="holiday-import-file" name="file" type="file" accept=".csv,text/csv" required>
+              </label>
+              <button class="secondary-button" type="submit">Import CSV</button>
+              <p class="form-message" id="holiday-import-status" role="status" aria-live="polite"></p>
+            </form>
+            <ul class="holiday-record-list" id="holiday-record-list"></ul>
+            <p class="empty-message" id="holiday-empty" hidden>No holiday records are available for this year.</p>
+          </section>
+          <p class="calendar-status" id="calendar-action-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="meetings-view" id="meetings-view" hidden aria-label="Meetings and appointments">
+          <div class="module-notice">
+            Meeting details and linked follow-up tasks are temporary and are cleared when the server restarts.
+            Review scheduling conflicts before relying on a meeting time.
+          </div>
+          <div class="meetings-toolbar">
+            <label class="form-field" for="meeting-search">
+              <span>Search meetings</span>
+              <input id="meeting-search" type="search" maxlength="100" placeholder="Search title, agenda, or participants">
+            </label>
+            <label class="form-field" for="meeting-filter-status">
+              <span>Filter by status</span>
+              <select id="meeting-filter-status">
+                <option value="">All statuses</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="rescheduled">Rescheduled</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+            <button class="primary-button" id="meeting-add-button" type="button">Schedule a meeting</button>
+          </div>
+          <p class="meeting-status-message" id="meeting-list-status" role="status" aria-live="polite"></p>
+          <p class="meeting-status-message" id="meeting-action-status" role="status" aria-live="polite"></p>
+          <ul class="meeting-list" id="meeting-list"></ul>
+          <p class="empty-message" id="meeting-empty" hidden></p>
+        </section>
+
+        <section class="operational-plan-view" id="operational-plan-view" hidden aria-label="Annual operational plan">
+          <div class="module-notice">
+            Activities and targets come only from information you enter or import. They are user-provided and not
+            independently verified. Plan records and task links are cleared when the server restarts.
+          </div>
+          <div class="operational-plan-toolbar">
+            <label class="form-field" for="operational-year-filter">
+              <span>Plan year</span>
+              <input id="operational-year-filter" type="number" min="2000" max="2100" step="1">
+            </label>
+            <label class="form-field" for="operational-search">
+              <span>Search activities</span>
+              <input id="operational-search" type="search" maxlength="100" placeholder="Search title, objective, or department">
+            </label>
+            <label class="form-field" for="operational-status-filter">
+              <span>Filter by status</span>
+              <select id="operational-status-filter">
+                <option value="">All statuses</option>
+                <option value="not_started">Not started</option>
+                <option value="in_progress">In progress</option>
+                <option value="on_hold">On hold</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+            <button class="primary-button" id="operational-add-button" type="button">Add activity</button>
+          </div>
+          <form class="operational-import-form" id="operational-import-form">
+            <label class="form-field" for="operational-import-file">
+              <span>Import operational plan CSV</span>
+              <input id="operational-import-file" name="file" type="file" accept=".csv,text/csv" required>
+            </label>
+            <button class="secondary-button" type="submit">Validate and import</button>
+            <p class="form-message" id="operational-import-status" role="status" aria-live="polite"></p>
+            <p class="field-help">
+              CSV columns must include <code>plan_year</code> and <code>title</code>. List fields use | between entries.
+              Imports are limited to 1 MB and 500 rows and are validated before any records are added.
+            </p>
+          </form>
+          <div class="operational-summary" aria-label="Operational plan summary">
+            <article class="metric-card">
+              <span>Activities shown</span>
+              <strong id="operational-total">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Completed</span>
+              <strong id="operational-completed">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Targets due in 30 days</span>
+              <strong id="operational-due-soon">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Without linked tasks</span>
+              <strong id="operational-unlinked">0</strong>
+            </article>
+          </div>
+          <p class="operational-status-message" id="operational-list-status" role="status" aria-live="polite"></p>
+          <p class="operational-status-message" id="operational-action-status" role="status" aria-live="polite"></p>
+          <ul class="operational-activity-list" id="operational-activity-list"></ul>
+          <p class="empty-message" id="operational-empty" hidden></p>
+        </section>
+
+        <section class="reports-view" id="reports-view" hidden aria-label="Reports and documents">
+          <div class="module-notice">
+            Reports are generated from records available in this running session. AI drafts must be reviewed before use.
+            Records are cleared when the Flask process restarts.
+          </div>
+
+          <div class="reports-layout">
+            <section class="reports-card" aria-labelledby="report-generator-heading">
+              <div class="section-heading">
+                <p class="eyebrow">SESSION RECORDS</p>
+                <h2 id="report-generator-heading">Generate a work report</h2>
+                <p>Counts and report details are calculated from current tasks, meetings, and operational activities.</p>
+              </div>
+              <form class="reports-form" id="report-form">
+                <label class="form-field">
+                  <span>Report type</span>
+                  <select name="report_type" required>
+                    <option value="work_summary">Professional work summary</option>
+                    <option value="daily">Daily work summary</option>
+                    <option value="weekly">Weekly work summary</option>
+                    <option value="monthly">Monthly work summary</option>
+                    <option value="task_status">Completed, pending, and overdue tasks</option>
+                    <option value="operational_progress">Operational progress</option>
+                    <option value="meeting_summary">Meeting summary</option>
+                    <option value="achievements">Personal achievements</option>
+                    <option value="department_update">Department activity update</option>
+                  </select>
+                </label>
+                <div class="report-date-fields">
+                  <label class="form-field">
+                    <span>Start date <span class="field-optional">(optional)</span></span>
+                    <input type="date" name="start_date">
+                  </label>
+                  <label class="form-field">
+                    <span>End date <span class="field-optional">(optional)</span></span>
+                    <input type="date" name="end_date">
+                  </label>
+                </div>
+                <p class="field-help">Choose both dates for a custom period. Daily, weekly, and monthly reports default to the current period.</p>
+                <button class="primary-button" type="submit">Generate report</button>
+                <p class="form-message" id="report-status" role="status" aria-live="polite"></p>
+              </form>
+
+              <article class="report-preview" id="report-preview" hidden aria-labelledby="report-preview-title">
+                <h3 id="report-preview-title"></h3>
+                <p id="report-preview-summary"></p>
+                <dl class="report-counts" id="report-preview-counts"></dl>
+                <div id="report-preview-sections"></div>
+                <p class="field-help" id="report-source-note"></p>
+                <div class="document-actions" id="report-export-buttons" hidden>
+                  <a class="secondary-button" data-export-format="pdf" download>Download PDF</a>
+                  <a class="secondary-button" data-export-format="csv" download>Download CSV</a>
+                  <a class="secondary-button" data-export-format="txt" download>Download text</a>
+                </div>
+              </article>
+            </section>
+
+            <section class="reports-card" aria-labelledby="report-draft-heading">
+              <div class="section-heading">
+                <p class="eyebrow">AI-ASSISTED WRITING</p>
+                <h2 id="report-draft-heading">Draft professional content</h2>
+                <p>Use your actual session records with your instructions. The AI does not send or save the draft.</p>
+              </div>
+              <form class="reports-form" id="report-draft-form">
+                <label class="form-field">
+                  <span>Content type</span>
+                  <select name="purpose" required>
+                    <option value="work_update">Work update or report</option>
+                    <option value="professional_email">Professional email</option>
+                    <option value="proposal">Proposal</option>
+                    <option value="presentation_outline">Presentation outline</option>
+                    <option value="meeting_summary">Meeting summary</option>
+                    <option value="polish_notes">Polish rough notes</option>
+                  </select>
+                </label>
+                <label class="form-field">
+                  <span>Instructions or rough notes</span>
+                  <textarea name="instructions" rows="5" maxlength="4000" required
+                    placeholder="Describe the audience, purpose, tone, or notes to organise."></textarea>
+                </label>
+                <label class="form-field" for="draft-attachments">
+                  <span>Attach supporting documents (optional)</span>
+                  <input id="draft-attachments" name="files" type="file" accept=".txt,.pdf,text/plain,application/pdf" multiple aria-describedby="draft-attachments-help">
+                  <small class="field-help" id="draft-attachments-help">Up to 3 UTF-8 TXT or text-based PDF files, 5 MB each and 9 MB total; up to 24,000 extracted characters combined. Selected text is sent to Groq when you prepare the draft and is not saved in the document library. <span>Obtain any required consent and approval before sharing sensitive or confidential information, and only upload files you are authorised to share.</span></small>
+                </label>
+                <button class="secondary-button" id="draft-attachments-clear" type="button">Clear selected files</button>
+                <button class="primary-button" type="submit">Prepare AI draft</button>
+                <p class="form-message" id="report-draft-status" role="status" aria-live="polite"></p>
+              </form>
+              <article class="report-draft-output" id="report-draft-output" hidden>
+                <label class="form-field">
+                  <span>Draft title</span>
+                  <input id="report-draft-title" maxlength="200" required>
+                </label>
+                <label class="form-field" for="report-draft-content">
+                  <span>Draft content — review before use</span>
+                  <textarea id="report-draft-content" rows="10" maxlength="12000" required></textarea>
+                </label>
+                <ul id="report-draft-assumptions"></ul>
+                <button class="secondary-button" id="report-draft-download" type="button" hidden>Download draft as text</button>
+              </article>
+            </section>
+          </div>
+
+        </section>
+
+        <section class="productivity-view" id="productivity-view" hidden aria-label="My productivity">
+          <div class="module-notice">
+            These work-related indicators are calculated from records in this running session. They are personal tracking
+            aids, not scientific or psychological assessments. All records are cleared when the server restarts.
+          </div>
+
+          <section class="productivity-section" aria-labelledby="productivity-overview-heading">
+            <div class="section-heading">
+              <p class="eyebrow">YOUR CURRENT SESSION</p>
+              <h2 id="productivity-overview-heading">Work overview</h2>
+              <p id="productivity-current-date"></p>
+            </div>
+            <div class="productivity-metrics">
+              <article class="metric-card">
+                <span>Completion rate</span>
+                <strong id="productivity-completion-rate">—</strong>
+                <small>Completed compared with active tasks</small>
+              </article>
+              <article class="metric-card">
+                <span>Completed this week</span>
+                <strong id="productivity-weekly-completed">—</strong>
+                <small>Based on recorded completion dates</small>
+              </article>
+              <article class="metric-card">
+                <span>Completed this month</span>
+                <strong id="productivity-monthly-completed">—</strong>
+                <small>Based on recorded completion dates</small>
+              </article>
+              <article class="metric-card">
+                <span>Active tasks</span>
+                <strong id="productivity-pending">—</strong>
+                <small>Not started, in progress, or on hold</small>
+              </article>
+              <article class="metric-card">
+                <span>Overdue tasks</span>
+                <strong id="productivity-overdue">—</strong>
+                <small>Active tasks past their due date</small>
+              </article>
+              <article class="metric-card">
+                <span>Due in 7 days</span>
+                <strong id="productivity-due-soon">—</strong>
+                <small>Active tasks with upcoming deadlines</small>
+              </article>
+              <article class="metric-card">
+                <span>Meetings in 7 days</span>
+                <strong id="productivity-meetings-upcoming">—</strong>
+                <small>Scheduled or rescheduled meetings</small>
+              </article>
+              <article class="metric-card">
+                <span>Meeting minutes</span>
+                <strong id="productivity-meeting-minutes">—</strong>
+                <small>Scheduled time in the next 7 days</small>
+              </article>
+            </div>
+          </section>
+
+          <section class="productivity-section" aria-labelledby="productivity-meeting-distribution-heading">
+            <div class="section-heading">
+              <p class="eyebrow">UPCOMING COMMITMENTS</p>
+              <h2 id="productivity-meeting-distribution-heading">Meeting distribution</h2>
+              <p>Counts and duration are grouped by date from your scheduled or rescheduled meeting records.</p>
+            </div>
+            <ul class="productivity-achievement-list" id="productivity-meeting-days"></ul>
+            <p class="empty-message" id="productivity-meetings-empty" hidden>No upcoming meetings are recorded.</p>
+          </section>
+
+          <section class="productivity-section" aria-labelledby="productivity-trends-heading">
+            <div class="productivity-toolbar">
+              <div class="section-heading">
+                <p class="eyebrow">COMPLETED WORK</p>
+                <h2 id="productivity-trends-heading">Progress over time</h2>
+                <p>Counts use task completion dates recorded by the application.</p>
+              </div>
+              <label class="form-field" for="productivity-trend-period">
+                <span>Trend period</span>
+                <select id="productivity-trend-period">
+                  <option value="weekly">Recent weeks</option>
+                  <option value="monthly">Recent months</option>
+                </select>
+              </label>
+            </div>
+            <p class="form-message" id="productivity-status" role="status" aria-live="polite"></p>
+            <div class="productivity-trend-grid">
+              <section class="productivity-card" aria-labelledby="productivity-task-trend-heading">
+                <h3 id="productivity-task-trend-heading">Tasks completed</h3>
+                <ul class="productivity-chart" id="productivity-task-trend" aria-label="Tasks completed by period"></ul>
+                <p class="empty-message" id="productivity-task-trend-empty" hidden></p>
+              </section>
+              <section class="productivity-card" aria-labelledby="productivity-time-trend-heading">
+                <h3 id="productivity-time-trend-heading">Tracked minutes</h3>
+                <p class="field-help">Recorded actual time for tasks completed in each period.</p>
+                <ul class="productivity-chart" id="productivity-time-trend" aria-label="Tracked minutes by period"></ul>
+                <p class="empty-message" id="productivity-time-trend-empty" hidden></p>
+              </section>
+            </div>
+          </section>
+
+          <section class="productivity-section" aria-labelledby="productivity-time-heading">
+            <div class="section-heading">
+              <p class="eyebrow">ESTIMATES &amp; ACTUALS</p>
+              <h2 id="productivity-time-heading">Time tracking comparison</h2>
+              <p>Only tasks with both an estimate and actual time are included.</p>
+            </div>
+            <div class="productivity-time-summary">
+              <article class="productivity-card">
+                <span>Tasks with both values</span>
+                <strong id="productivity-time-sample">—</strong>
+              </article>
+              <article class="productivity-card">
+                <span>Average estimate</span>
+                <strong id="productivity-average-estimate">—</strong>
+              </article>
+              <article class="productivity-card">
+                <span>Average actual</span>
+                <strong id="productivity-average-actual">—</strong>
+              </article>
+              <article class="productivity-card">
+                <span>Average variance</span>
+                <strong id="productivity-average-variance">—</strong>
+                <small>Actual time minus estimated time</small>
+              </article>
+            </div>
+          </section>
+
+          <section class="productivity-section" aria-labelledby="productivity-achievements-heading">
+            <div class="section-heading">
+              <p class="eyebrow">RECENTLY COMPLETED</p>
+              <h2 id="productivity-achievements-heading">Achievements</h2>
+              <p>These lists contain tasks marked completed during each calendar period.</p>
+            </div>
+            <div class="productivity-trend-grid">
+              <section class="productivity-card" aria-labelledby="productivity-weekly-heading">
+                <h3 id="productivity-weekly-heading">This week</h3>
+                <ul class="productivity-achievement-list" id="productivity-weekly-achievements"></ul>
+                <p class="empty-message" id="productivity-weekly-empty" hidden>No tasks completed this week.</p>
+              </section>
+              <section class="productivity-card" aria-labelledby="productivity-monthly-heading">
+                <h3 id="productivity-monthly-heading">This month</h3>
+                <ul class="productivity-achievement-list" id="productivity-monthly-achievements"></ul>
+                <p class="empty-message" id="productivity-monthly-empty" hidden>No tasks completed this month.</p>
+              </section>
+            </div>
+          </section>
+
+          <section class="productivity-section productivity-goals" aria-labelledby="productivity-goals-heading">
+            <div class="section-heading">
+              <p class="eyebrow">PERSONAL GOALS</p>
+              <h2 id="productivity-goals-heading">Set a work goal</h2>
+              <p>Goals are held in memory for this running session and do not change task records.</p>
+            </div>
+            <form class="productivity-goal-form" id="productivity-goal-form">
+              <input type="hidden" name="goal_id">
+              <div class="productivity-goal-form-heading">
+                <h3>Create or edit a goal</h3>
+                <p>Choose a target date and update the status as your goal progresses.</p>
+              </div>
+              <label class="form-field productivity-goal-title">
+                <span>Goal title <span aria-hidden="true">*</span></span>
+                <input name="title" type="text" maxlength="120" placeholder="For example, finish weekly priorities" required>
+              </label>
+              <label class="form-field">
+                <span>Target date <span aria-hidden="true">*</span></span>
+                <input name="target_date" type="date" required>
+              </label>
+              <label class="form-field">
+                <span>Priority</span>
+                <select name="priority" required>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Category</span>
+                <select name="category" required>
+                  <option value="operational">Operational</option>
+                  <option value="project">Project</option>
+                  <option value="administration">Administration</option>
+                  <option value="meeting_follow_up">Meeting follow-up</option>
+                  <option value="other" selected>Other</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Status</span>
+                <select name="status" required>
+                  <option value="not_started">Not Started</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="on_hold">On Hold</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </label>
+              <label class="form-field productivity-goal-description">
+                <span>Description <span class="field-optional">(optional)</span></span>
+                <textarea name="description" rows="2" maxlength="500" placeholder="Add a note about this goal"></textarea>
+              </label>
+              <div class="form-actions productivity-goal-actions">
+                <button class="primary-button" id="productivity-goal-submit" type="submit">Add goal</button>
+                <button class="secondary-button" id="productivity-goal-cancel" type="button" hidden>Cancel edit</button>
+              </div>
+              <p class="form-message" id="productivity-goal-status" role="status" aria-live="polite"></p>
+            </form>
+            <h3 class="productivity-goals-list-heading">Your goals</h3>
+            <ul class="productivity-goal-list" id="productivity-goal-list"></ul>
+            <p class="empty-message" id="productivity-goal-empty" hidden>No productivity goals yet. Add one above.</p>
+          </section>
+
+          <section class="productivity-section" aria-labelledby="productivity-insights-heading">
+            <div class="productivity-insights-header">
+              <div class="section-heading">
+                <p class="eyebrow">OPTIONAL AI REVIEW</p>
+                <h2 id="productivity-insights-heading">Productivity insights</h2>
+                <p>Groq receives aggregate task and meeting measures, goal dates, priorities, categories and statuses, and any older goal progress, but not goal titles or descriptions. AI recommendations are suggestions, not verified facts.</p>
+              </div>
+              <button class="primary-button" id="productivity-insights-button" type="button">Generate AI insights</button>
+            </div>
+            <p class="form-message" id="productivity-insights-status" role="status" aria-live="polite"></p>
+            <div class="productivity-insights-output" id="productivity-insights-output" hidden>
+              <p>Review each suggestion alongside the session evidence it cites.</p>
+              <ul class="productivity-insight-list" id="productivity-insight-list"></ul>
+              <p class="field-help">AI suggestions are not scientific or psychological assessments and never update records automatically.</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="dashboard-view" id="dashboard-view" hidden aria-label="Work dashboard">
+          <section class="dashboard-card" aria-labelledby="dashboard-alerts-heading">
+            <div class="dashboard-card-heading"><h2 id="dashboard-alerts-heading" tabindex="-1">Notifications and alerts</h2></div>
+            <ul class="dashboard-list" id="dashboard-alerts" aria-live="polite"></ul>
+            <p class="empty-message" id="dashboard-alerts-empty">No alerts to show.</p>
+          </section>
+          <section class="morning-pulse" aria-labelledby="dashboard-welcome">
+            <div class="pulse-heading">
+              <p class="eyebrow">MORNING PULSE · RULE-BASED SUMMARY</p>
+              <h2 id="dashboard-welcome">Loading your workspace…</h2>
+              <p id="dashboard-date" class="pulse-date"></p>
+            </div>
+            <p id="pulse-copy" class="pulse-copy" role="status" aria-live="polite">
+              Loading a briefing from your session data.
+            </p>
+            <a class="pulse-action" href="#tasks">Go to My Tasks</a>
+          </section>
+
+          <form class="dashboard-filters" id="dashboard-filter-form">
+            <label class="form-field"><span>Task status</span><select name="status"><option value="">All statuses</option><option value="not_started">Not Started</option><option value="in_progress">In Progress</option><option value="on_hold">On Hold</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+            <label class="form-field"><span>Task priority</span><select name="priority"><option value="">All priorities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+            <button type="reset" class="secondary-button">Clear filters</button>
+            <p class="field-help">Filters apply to task metrics and lists; alerts and calendar items show all records.</p>
+          </form>
+          <section class="metric-grid" aria-label="Task overview">
+            <article class="metric-card">
+              <span>Total tasks</span>
+              <strong id="stat-total">—</strong>
+              <small>Matching task records in this session</small>
+            </article>
+            <article class="metric-card">
+              <span>Completed</span>
+              <strong id="stat-completed">—</strong>
+              <small>Tasks marked completed</small>
+            </article>
+            <article class="metric-card">
+              <span>Pending</span>
+              <strong id="stat-pending">—</strong>
+              <small>Not started, in progress, or on hold</small>
+            </article>
+            <article class="metric-card">
+              <span>Overdue</span>
+              <strong id="stat-overdue">—</strong>
+              <small>Active tasks past their deadline</small>
+            </article>
+            <article class="metric-card">
+              <span>High priority</span>
+              <strong id="stat-high-priority">—</strong>
+              <small>Critical or high priority, still active</small>
+            </article>
+            <article class="metric-card">
+              <span>Completion rate</span>
+              <strong id="stat-completion-rate">—</strong>
+              <small>Completed compared with active tasks</small>
+            </article>
+          </section>
+
+          <div class="dashboard-columns">
+            <section class="dashboard-card" aria-labelledby="dashboard-analytics-heading">
+              <div class="dashboard-card-heading"><h2 id="dashboard-analytics-heading">Advanced analytics</h2><span class="source-tag">Session data</span></div>
+              <p><strong>On-time completion:</strong> <span id="dashboard-on-time">—</span></p>
+              <p class="field-help" id="dashboard-on-time-detail"></p>
+              <p><strong>Average time variance:</strong> <span id="dashboard-variance">—</span></p>
+              <p class="field-help" id="dashboard-variance-detail"></p>
+            </section>
+            <section class="dashboard-card" aria-labelledby="dashboard-ai-summary-heading">
+              <div class="dashboard-card-heading"><h2 id="dashboard-ai-summary-heading">AI summary</h2></div>
+              <p class="field-help">Uses session productivity evidence, regardless of task filters. Relevant data is sent to Groq; review the result.</p>
+              <div class="form-actions">
+                <button type="button" class="secondary-button" id="dashboard-ai-summary-button">Generate AI summary</button>
+                <button type="button" class="secondary-button" id="dashboard-ai-summary-clear" hidden disabled>Clear summary</button>
+              </div>
+              <p id="dashboard-ai-summary-status" role="status" aria-live="polite"></p>
+              <ul class="recommendation-list" id="dashboard-ai-summary-output"></ul>
+            </section>
+          </div>
+
+          <div class="dashboard-columns">
+            <section class="dashboard-card" aria-labelledby="focus-heading">
+              <div class="dashboard-card-heading">
+                <div>
+                  <p class="eyebrow">PRIORITIES &amp; DEADLINES</p>
+                  <h2 id="focus-heading">Top 3 focus</h2>
+                </div>
+                <span class="source-tag">Rules-based</span>
+              </div>
+              <p class="section-description">Ranked from your task priority and deadline data; not AI-generated.</p>
+              <ol class="dashboard-list focus-list" id="focus-list"></ol>
+              <p class="empty-message" id="focus-empty" hidden>No active tasks to focus on yet.</p>
+            </section>
+
+            <section class="dashboard-card" aria-labelledby="weekly-heading">
+              <div class="dashboard-card-heading">
+                <div>
+                  <p class="eyebrow">THIS WEEK</p>
+                  <h2 id="weekly-heading">Work progress</h2>
+                </div>
+              </div>
+              <p class="progress-label" id="weekly-progress-label">Loading weekly activity…</p>
+              <progress id="weekly-progress" max="100" value="0" aria-label="Weekly task completion" hidden></progress>
+              <p class="section-description">Based on tasks created, scheduled, or completed this calendar week.</p>
+              <div class="weekly-meta">
+                <span>Completed this week</span>
+                <strong id="weekly-completed">—</strong>
+              </div>
+            </section>
+          </div>
+
+          <div class="dashboard-columns">
+            <section class="dashboard-card" aria-labelledby="deadlines-heading">
+              <div class="dashboard-card-heading">
+                <div>
+                  <p class="eyebrow">NEXT 7 DAYS</p>
+                  <h2 id="deadlines-heading">Upcoming deadlines</h2>
+                </div>
+              </div>
+              <ul class="dashboard-list" id="deadlines-list"></ul>
+              <p class="empty-message" id="deadlines-empty" hidden>No upcoming task deadlines in the next seven days.</p>
+            </section>
+            <section class="dashboard-card" aria-labelledby="today-heading">
+              <div class="dashboard-card-heading">
+                <div>
+                  <p class="eyebrow">TODAY</p>
+                  <h2 id="today-heading">Today's schedule</h2>
+                </div>
+              </div>
+              <ul class="dashboard-list" id="schedule-list"></ul>
+              <p class="empty-message" id="schedule-empty" hidden>
+                No time blocks are recorded yet. Approve a planner proposal to add schedule blocks.
+              </p>
+            </section>
+          </div>
+
+          <div class="dashboard-columns">
+            <section class="dashboard-card" aria-labelledby="meetings-heading">
+              <div class="dashboard-card-heading">
+                <div>
+                  <p class="eyebrow">COMING UP</p>
+                  <h2 id="meetings-heading">Meetings</h2>
+                </div>
+              </div>
+              <ul class="dashboard-list" id="meetings-list"></ul>
+              <p class="empty-message" id="meetings-empty" hidden>
+                No upcoming meetings are recorded in this session.
+              </p>
+            </section>
+            <section class="dashboard-card" aria-labelledby="holidays-heading">
+              <div class="dashboard-card-heading">
+                <div>
+                  <p class="eyebrow">TIME AWAY</p>
+                  <h2 id="holidays-heading">Public holidays &amp; leave</h2>
+                </div>
+              </div>
+              <h3 class="list-subheading">Public holidays</h3>
+              <ul class="dashboard-list compact-list" id="holidays-list"></ul>
+              <p class="empty-message compact-empty" id="holidays-empty" hidden>
+                No applicable holiday records are available. Add a sourced holiday in Calendar &amp; Leave.
+              </p>
+              <h3 class="list-subheading">Upcoming leave</h3>
+              <ul class="dashboard-list compact-list" id="leave-list"></ul>
+              <p class="empty-message compact-empty" id="leave-empty" hidden>
+                No upcoming leave records are available.
+              </p>
+            </section>
+          </div>
+
+          <section class="dashboard-card recommendations-card" aria-labelledby="recommendations-heading">
+            <div class="dashboard-card-heading">
+              <div>
+                <p class="eyebrow">BASED ON THIS SESSION'S TASKS</p>
+                <h2 id="recommendations-heading">Productivity suggestions</h2>
+              </div>
+              <span class="source-tag">Rules-based · Ask the AI assistant</span>
+            </div>
+            <ul class="recommendation-list" id="recommendations-list"></ul>
+          </section>
+          <p class="dashboard-load-status" id="dashboard-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tasks-view" id="tasks-view" hidden aria-label="Task management">
+          <div class="task-toolbar">
+            <form class="task-filter-form" id="task-filter-form">
+              <label class="form-field task-search-field">
+                <span>Search tasks</span>
+                <input id="task-search" name="search" type="search" maxlength="100" placeholder="Search title, description, or notes">
+              </label>
+              <label class="form-field">
+                <span>Status</span>
+                <select id="task-filter-status" name="status">
+                  <option value="">All statuses</option>
+                  <option value="not_started">Not Started</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="on_hold">On Hold</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Priority</span>
+                <select id="task-filter-priority" name="priority">
+                  <option value="">All priorities</option>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+              <button class="secondary-button filter-button" type="submit">Apply filters</button>
+            </form>
+            <button class="primary-button new-task-button" id="new-task-button" type="button">Create task</button>
+          </div>
+
+          <div class="task-controls">
+            <div class="view-switch" role="group" aria-label="Task display">
+              <button class="view-switch-button" id="list-view-button" type="button" aria-pressed="true">List view</button>
+              <button class="view-switch-button" id="board-view-button" type="button" aria-pressed="false">Board view</button>
+            </div>
+            <p class="task-status" id="task-status" role="status" aria-live="polite">Loading tasks…</p>
+          </div>
+
+          <section class="task-list-panel" id="task-list-view" aria-label="Tasks in list view">
+            <ul class="task-list" id="task-list"></ul>
+            <p class="empty-message task-empty" id="task-empty" hidden>
+              No tasks match these filters. Create a task or adjust your search.
+            </p>
+          </section>
+          <section class="task-board-panel" id="task-board-view" hidden aria-label="Tasks in board view">
+            <div class="task-board" id="task-board"></div>
+          </section>
+          <p class="task-feature-note">
+            AI duration estimates are optional and require your review. Tasks can be linked to activities in your operational plan.
+          </p>
+        </section>
+
+        <section class="principles" id="principles-view" aria-label="Workspace principles">
+          <article class="principle-card">
+            <span class="principle-number" aria-hidden="true">01</span>
+            <h2>Private by design</h2>
+            <p>Application records stay in temporary server memory and are not saved in browser storage.</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-number" aria-hidden="true">02</span>
+            <h2>You stay in control</h2>
+            <p>AI suggestions will be presented for your review before any record is changed.</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-number" aria-hidden="true">03</span>
+            <h2>Clear and practical</h2>
+            <p>Work summaries and indicators will be based on information you provide in this session.</p>
+          </article>
+        </section>
+
+        <section class="settings-view" id="settings-view" hidden aria-label="Profile and application settings">
+          <div class="settings-notice" id="setup-notice" role="status" hidden>Choose your preferences below and select Save preferences to continue. You can also update your profile and working hours here.</div>
+          <div class="settings-notice">
+            Profile details and preferences are held only in this running server session and are cleared on restart.
+          </div>
+          <form class="settings-card" id="profile-form">
+            <div class="settings-card-heading">
+              <p class="eyebrow">ABOUT YOU</p>
+              <h2>Personal profile</h2>
+              <p>These details help tailor your workspace. Email is optional.</p>
+            </div>
+
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Full name</span>
+                <input name="full_name" type="text" maxlength="100" autocomplete="name">
+              </label>
+              <label class="form-field">
+                <span>Job title</span>
+                <input name="job_title" type="text" maxlength="120" autocomplete="organization-title">
+              </label>
+              <label class="form-field">
+                <span>Department</span>
+                <input name="department" type="text" maxlength="120">
+              </label>
+              <label class="form-field">
+                <span>Work email <span class="field-optional">(optional)</span></span>
+                <input name="work_email" type="email" maxlength="254" autocomplete="email">
+              </label>
+              <label class="form-field">
+                <span>Country</span>
+                <select id="country-select" name="country" autocomplete="country-name">
+                  <option value="">Select a country</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Region or state <span class="field-optional">(optional)</span></span>
+                <input name="region" type="text" maxlength="100" autocomplete="address-level1">
+              </label>
+              <label class="form-field">
+                <span>Time zone</span>
+                <input name="timezone" type="text" maxlength="100" placeholder="e.g. Asia/Amman" aria-describedby="timezone-help">
+                <span class="field-help" id="timezone-help">Use an IANA time-zone name such as Europe/London.</span>
+              </label>
+              <label class="form-field">
+                <span>Annual leave entitlement (days) <span class="field-optional">(optional)</span></span>
+                <input name="annual_leave_entitlement_days" type="number" min="0" max="366" step="1" inputmode="numeric">
+                <span class="field-help">Leave blank if you do not want to track an entitlement. The balance uses your configured workdays.</span>
+              </label>
+            </div>
+
+            <fieldset class="form-fieldset">
+              <legend>Working hours</legend>
+              <div class="form-grid form-grid-small">
+                <label class="form-field">
+                  <span>Start time</span>
+                  <input name="work_start" type="time">
+                </label>
+                <label class="form-field">
+                  <span>End time</span>
+                  <input name="work_end" type="time">
+                </label>
+              </div>
+              <p class="field-help">For now, set both times within the same day. Overnight work schedules are not supported yet.</p>
+            </fieldset>
+
+            <fieldset class="form-fieldset">
+              <legend>Working days</legend>
+              <div class="weekday-options">
+                <label><input type="checkbox" name="working_days" value="monday"><span>Monday</span></label>
+                <label><input type="checkbox" name="working_days" value="tuesday"><span>Tuesday</span></label>
+                <label><input type="checkbox" name="working_days" value="wednesday"><span>Wednesday</span></label>
+                <label><input type="checkbox" name="working_days" value="thursday"><span>Thursday</span></label>
+                <label><input type="checkbox" name="working_days" value="friday"><span>Friday</span></label>
+                <label><input type="checkbox" name="working_days" value="saturday"><span>Saturday</span></label>
+                <label><input type="checkbox" name="working_days" value="sunday"><span>Sunday</span></label>
+              </div>
+            </fieldset>
+
+            <label class="form-field form-field-short">
+              <span>Preferred language</span>
+              <select name="preferred_language">
+                <option value="en">English</option>
+                <option value="ar">Arabic</option>
+              </select>
+              <span class="field-help">Changing this preference updates the interface immediately. It is kept only for this running server session.</span>
+            </label>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save profile</button>
+              <p class="form-message" id="profile-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <form class="settings-card" id="settings-form">
+            <div class="settings-card-heading">
+              <p class="eyebrow">MAKE IT YOURS</p>
+              <h2>Application preferences</h2>
+              <p>Choose an appearance and planning defaults for this session.</p>
+            </div>
+
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Colour theme</span>
+                <select name="color_theme">
+                  <option value="classic">Classic indigo</option>
+                  <option value="ocean">Ocean</option>
+                  <option value="forest">Forest</option>
+                  <option value="sunset">Sunset</option>
+                  <option value="custom">Custom colours</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Appearance</span>
+                <select name="appearance_mode">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Primary colour</span>
+                <input name="primary_color" type="color" value="#4a5ed8">
+                <span class="field-help">Used for links and primary actions. Keep text readable.</span>
+              </label>
+              <label class="form-field">
+                <span>Accent colour</span>
+                <input name="accent_color" type="color" value="#167f78">
+              </label>
+              <label class="form-field">
+                <span>Default calendar view</span>
+                <select name="default_calendar_view">
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month">Month</option>
+                </select>
+                <span class="field-help">Used when you first open Calendar &amp; Leave.</span>
+              </label>
+            </div>
+
+            <label class="form-field preferences-field">
+              <span>Productivity preferences</span>
+              <textarea name="productivity_preferences" rows="3" maxlength="500" aria-describedby="preferences-help"></textarea>
+              <span class="field-help" id="preferences-help">For example, note when you prefer focus work or short breaks. Maximum 500 characters. The planner and assistant can use this preference when relevant.</span>
+            </label>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save preferences</button>
+              <p class="form-message" id="settings-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+          <form class="settings-card" id="password-form">
+            <div class="settings-card-heading">
+              <p class="eyebrow">ACCOUNT SECURITY</p>
+              <h2>Change password</h2>
+              <p>Changing your password signs out your other sessions.</p>
+            </div>
+            <div class="form-grid">
+              <label class="form-field"><span>Current password</span><input name="current_password" type="password" autocomplete="current-password" maxlength="128" required></label>
+              <label class="form-field"><span>New password</span><input name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+              <label class="form-field"><span>Confirm new password</span><input name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+            </div>
+            <p class="field-help">Use 8-128 characters for your new password.</p>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Change password</button>
+              <p class="form-message" id="password-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="help-view" id="help-view" hidden aria-label="User manual">
+          <label class="form-field help-search"><span>Search the manual</span><input id="help-search" type="search" placeholder="Search topics"></label>
+          <p id="help-empty" hidden>No topics match your search.</p>
+          <div id="help-topics">
+            <details open><summary>Getting started and settings</summary><p>After signing in, review and save Application preferences in Settings before opening the workspace. Save your profile separately. Add working days and hours for the planner, and choose your language, calendar view and colours here.</p></details>
+            <details><summary>Dashboard and tasks</summary><p>The dashboard shows your current tasks, alerts and activity. In My Tasks, create or edit tasks, set priorities and dates, and switch between list and board views. Review any conflict warnings before saving.</p></details>
+            <details><summary>Planner, calendar and leave</summary><p>Use My Planner to review commitments or generate a daily or weekly AI proposal. Review and approve a proposal before it is added to your schedule. Use Calendar &amp; Leave to record events, leave and public holidays.</p></details>
+            <details><summary>Meetings and operational plan</summary><p>Record meetings and connect follow-up tasks in Meetings. Add or import your department's activities in Operational Plan and link tasks to track your work against them.</p></details>
+            <details><summary>Reports and productivity</summary><p>Generate reports from your current records in Reports &amp; Documents. Create and review professional drafts there. My Productivity shows progress and lets you manage personal work goals.</p></details>
+            <details><summary>AI and privacy</summary><p>AI features require a configured Groq API key and send relevant information to Groq. Share only information you are authorised to send, and review AI output before using it. Accounts, preferences and records are held in memory and are lost when the server restarts. Sign out on shared devices.</p></details>
+            <section id="help-faq" aria-labelledby="help-faq-title">
+            <h2 id="help-faq-title">Frequently asked questions</h2>
+            <details><summary>Why do I need to save preferences after signing in?</summary><p>Review and save Application preferences in Settings after each sign-in to continue. Your saved preferences are already filled in, and you can change them before saving.</p></details>
+            <details><summary>Why can't the planner generate a schedule?</summary><p>Save working days and hours in your profile in Settings, add eligible tasks, and check the selected dates for leave, holidays and other commitments. AI proposals also require a working Groq configuration.</p></details>
+            <details><summary>Does an AI proposal change my schedule automatically?</summary><p>No. Review and edit the proposal, then approve it to add its blocks to your schedule. You can discard it instead.</p></details>
+            <details><summary>Why is an AI feature unavailable?</summary><p>AI features require a configured Groq API key and a working connection to Groq. Check the message shown in the app; tasks, calendar and other non-AI features can still be used.</p></details>
+            <details><summary>Where can I change my language or working hours?</summary><p>Open Settings, update the relevant fields in Personal profile, and select Save profile. Appearance and calendar defaults are saved separately under Application preferences.</p></details>
+            <details><summary>How do I change my password?</summary><p>Open Settings and enter your current password and new password in Change password. Confirm the new password and select Change password. Your other sessions will be signed out.</p></details>
+            <details><summary>What should I do when a task conflict appears?</summary><p>Review the overlapping tasks, meetings, events, planner blocks, leave or holidays shown in the warning. You can cancel to adjust the task or save it anyway.</p></details>
+            <details><summary>How do I mark a task as complete?</summary><p>Open My Tasks and update the task's status to Completed. You can also edit the task if you need to change its other details.</p></details>
+            <details><summary>How do I create a work report?</summary><p>Open Reports &amp; Documents, choose the report options and generate a report from your current records. Review the preview before downloading it.</p></details>
+            <details><summary>What information is shared with the AI?</summary><p>AI requests may send your instructions and relevant workspace information to Groq. Share only information you are authorised to send, and review AI-generated content before using it.</p></details>
+            <details><summary>How do I plan my work for the week?</summary><p>In My Planner, choose a date and select Generate weekly AI proposal. Review or edit the proposed blocks for the next five configured working days, then approve them to add them to your schedule.</p></details>
+            <details><summary>How do I link a task to the operational plan?</summary><p>Add or import an activity in Operational Plan, then create or edit a task in My Tasks and select that activity. Save the task to connect your work to the plan.</p></details>
+            <details><summary>How do I record leave or a day off?</summary><p>Open Calendar &amp; Leave and add your time away. Review any warnings about overlapping work before saving; the planner considers recorded leave and applicable holidays.</p></details>
+            <details><summary>Do I have to enter times for every task?</summary><p>No. Task times are optional. If you enter a time, provide both start and end times and at least one date. Untimed tasks may be treated as occupying their full date range when checking conflicts.</p></details>
+            <details><summary>How do I track a work goal?</summary><p>Open My Productivity and use Set a work goal to add a goal. Update its status as your work progresses, and edit it whenever your plans change.</p></details>
+            </section>
+          </div>
+        </section>
+
+        <dialog class="task-dialog" id="task-dialog" aria-labelledby="task-dialog-title">
+          <form class="task-form" id="task-form">
+            <div class="task-dialog-heading">
+              <div>
+                <p class="eyebrow">MY TASKS</p>
+                <h2 id="task-dialog-title">Create a task</h2>
+              </div>
+              <button class="icon-button" id="task-dialog-close" type="button" aria-label="Close task form">×</button>
+            </div>
+            <label class="form-field">
+              <span>Task title <span aria-hidden="true">*</span></span>
+              <input name="title" type="text" maxlength="160" required>
+            </label>
+            <label class="form-field">
+              <span>Description</span>
+              <textarea name="description" rows="3" maxlength="2000"></textarea>
+            </label>
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Priority</span>
+                <select name="priority">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Status</span>
+                <select name="status">
+                  <option value="not_started">Not Started</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="on_hold">On Hold</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Task type</span>
+                <select name="task_type">
+                  <option value="operational">Operational</option>
+                  <option value="project">Project</option>
+                  <option value="administration">Administration</option>
+                  <option value="meeting_follow_up">Meeting follow-up</option>
+                  <option value="other" selected>Other</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Operational activity (optional)</span>
+                <select name="operational_activity_id" aria-describedby="task-operational-help">
+                  <option value="">No linked operational activity</option>
+                </select>
+                <small id="task-operational-help">Link this task to a responsibility or deliverable from the annual plan.</small>
+              </label>
+              <label class="form-field">
+                <span>Energy level</span>
+                <select name="energy_level">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+              <label class="form-field dependency-field">
+                <span>Depends on</span>
+                <select name="dependencies" multiple size="4" aria-describedby="task-dependencies-help"></select>
+                <span class="field-help" id="task-dependencies-help">
+                  Select any tasks that must be completed first. Hold Ctrl or Command to select more than one.
+                </span>
+              </label>
+              <label class="form-field">
+                <span>Start date</span>
+                <input name="start_date" type="date">
+              </label>
+              <label class="form-field">
+                <span>Deadline</span>
+                <input name="due_date" type="date">
+              </label>
+              <label class="form-field">
+                <span>Start time</span>
+                <input name="start_time" type="time" aria-describedby="task-time-help">
+              </label>
+              <label class="form-field">
+                <span>End time</span>
+                <input name="end_time" type="time" aria-describedby="task-time-help">
+              </label>
+              <p class="field-help" id="task-time-help">Times are optional. Enter both times and one date; if both dates are set, they must match.</p>
+              <label class="form-field">
+                <span>Estimated duration (minutes)</span>
+                <input name="estimated_duration_minutes" type="number" min="1" max="10080" step="1">
+                <span class="field-help">Valid start and end times automatically update the estimated duration. You can also edit it.</span>
+              </label>
+              <label class="form-field">
+                <span>Actual time spent (minutes)</span>
+                <input name="actual_duration_minutes" type="number" min="0" max="10080" step="1">
+              </label>
+            </div>
+            <div class="duration-estimate-controls">
+              <button class="secondary-button" id="task-estimate-button" type="button">
+                Suggest duration with AI
+              </button>
+              <label class="form-field" id="task-estimate-edit-label" hidden>
+                <span>Edit suggested duration (minutes)</span>
+                <input id="task-estimate-edit" type="number" min="1" max="10080" step="1">
+              </label>
+              <button class="secondary-button" id="task-estimate-use-button" type="button" hidden>
+                Use this estimate
+              </button>
+              <button class="secondary-button" id="task-estimate-reject-button" type="button" hidden>
+                Reject suggestion
+              </button>
+              <p class="form-message" id="task-estimate-status" role="status" aria-live="polite"></p>
+            </div>
+            <label class="form-field">
+              <span>Notes</span>
+              <textarea name="notes" rows="3" maxlength="2000"></textarea>
+            </label>
+            <p class="task-variance-hint" id="task-variance-hint">
+              Enter an estimate and actual time to compare duration.
+            </p>
+            <p class="form-message" id="task-form-status" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save task</button>
+              <button class="secondary-button" id="task-cancel-button" type="button">Cancel</button>
+            </div>
+          </form>
+        </dialog>
+
+        <dialog class="record-dialog" id="calendar-event-dialog" aria-labelledby="calendar-event-dialog-title">
+          <form class="record-dialog-form" id="calendar-event-form">
+            <div class="task-dialog-heading">
+              <div>
+                <p class="eyebrow">CALENDAR</p>
+                <h2 id="calendar-event-dialog-title">Add appointment or event</h2>
+              </div>
+              <button class="icon-button" id="calendar-event-close" type="button" aria-label="Close event form">×</button>
+            </div>
+            <label class="form-field">
+              <span>Title <span aria-hidden="true">*</span></span>
+              <input name="title" type="text" maxlength="160" required>
+            </label>
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Type</span>
+                <select name="event_type">
+                  <option value="appointment">Appointment</option>
+                  <option value="focus_time">Focus time</option>
+                  <option value="other">Other event</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Location or link</span>
+                <input name="location" type="text" maxlength="200">
+              </label>
+              <label class="form-field">
+                <span>Start date</span>
+                <input name="date" type="date" required>
+              </label>
+              <label class="form-field">
+                <span>End date <span class="field-optional">(optional)</span></span>
+                <input name="end_date" type="date">
+              </label>
+              <label class="form-field">
+                <span>Start time <span class="field-optional">(optional)</span></span>
+                <input name="start_time" type="time">
+              </label>
+              <label class="form-field">
+                <span>End time <span class="field-optional">(optional)</span></span>
+                <input name="end_time" type="time">
+              </label>
+            </div>
+            <p class="field-help">Leave both times blank for an all-day event. Multi-day events are all-day.</p>
+            <label class="form-field">
+              <span>Description</span>
+              <textarea name="description" rows="3" maxlength="1000"></textarea>
+            </label>
+            <p class="form-message" id="calendar-event-form-status" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save event</button>
+              <button class="secondary-button" id="calendar-event-cancel" type="button">Cancel</button>
+            </div>
+          </form>
+        </dialog>
+
+        <dialog class="record-dialog" id="leave-dialog" aria-labelledby="leave-dialog-title">
+          <form class="record-dialog-form" id="leave-form">
+            <div class="task-dialog-heading">
+              <div>
+                <p class="eyebrow">TIME AWAY</p>
+                <h2 id="leave-dialog-title">Record leave or day off</h2>
+              </div>
+              <button class="icon-button" id="leave-close" type="button" aria-label="Close leave form">×</button>
+            </div>
+            <label class="form-field">
+              <span>Type</span>
+              <select name="leave_type">
+                <option value="annual_leave">Annual leave</option>
+                <option value="other_day_off">Other day off</option>
+              </select>
+            </label>
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Start date</span>
+                <input name="start_date" type="date" required>
+              </label>
+              <label class="form-field">
+                <span>End date</span>
+                <input name="end_date" type="date" required>
+              </label>
+            </div>
+            <label class="form-field">
+              <span>Description</span>
+              <input name="description" type="text" maxlength="500" required>
+            </label>
+            <label class="form-field">
+              <span>Record status</span>
+              <select name="status">
+                <option value="planned">Planned</option>
+                <option value="approved">Approved</option>
+              </select>
+            </label>
+            <p class="form-message" id="leave-form-status" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save leave</button>
+              <button class="secondary-button" id="leave-cancel" type="button">Cancel</button>
+            </div>
+          </form>
+        </dialog>
+
+        <dialog class="record-dialog" id="holiday-dialog" aria-labelledby="holiday-dialog-title">
+          <form class="record-dialog-form" id="holiday-form">
+            <div class="task-dialog-heading">
+              <div>
+                <p class="eyebrow">PUBLIC HOLIDAY</p>
+                <h2 id="holiday-dialog-title">Add a sourced holiday</h2>
+              </div>
+              <button class="icon-button" id="holiday-close" type="button" aria-label="Close holiday form">×</button>
+            </div>
+            <label class="form-field">
+              <span>Holiday name</span>
+              <input name="name" type="text" maxlength="160" required>
+            </label>
+            <label class="form-field">
+              <span>Start date</span>
+              <input name="date" type="date" required>
+            </label>
+            <label class="form-field">
+              <span>End date <span class="field-optional">(optional)</span></span>
+              <input name="end_date" type="date">
+            </label>
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Country</span>
+                <input name="country" type="text" maxlength="100" required>
+              </label>
+              <label class="form-field">
+                <span>Region <span class="field-optional">(optional)</span></span>
+                <input name="region" type="text" maxlength="100">
+              </label>
+            </div>
+            <label class="form-field">
+              <span>Source</span>
+              <input name="source" type="text" maxlength="250" required placeholder="Official website or import source">
+            </label>
+            <p class="field-help">The source is stored exactly as provided and is not independently verified.</p>
+            <p class="form-message" id="holiday-form-status" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save holiday</button>
+              <button class="secondary-button" id="holiday-cancel" type="button">Cancel</button>
+            </div>
+          </form>
+        </dialog>
+
+        <dialog class="record-dialog meeting-dialog" id="meeting-dialog" aria-labelledby="meeting-dialog-title">
+          <form class="record-dialog-form" id="meeting-form">
+            <div class="task-dialog-heading">
+              <div>
+                <p class="eyebrow">MEETING DETAILS</p>
+                <h2 id="meeting-dialog-title">Schedule a meeting</h2>
+              </div>
+              <button class="dialog-close" id="meeting-dialog-close" type="button" aria-label="Close meeting form">×</button>
+            </div>
+            <label class="form-field">
+              <span>Meeting title</span>
+              <input name="title" type="text" maxlength="160" required>
+            </label>
+            <div class="meeting-form-grid">
+              <label class="form-field">
+                <span>Date</span>
+                <input name="date" type="date" required>
+              </label>
+              <label class="form-field">
+                <span>Start time</span>
+                <input name="start_time" type="time" required>
+              </label>
+              <label class="form-field">
+                <span>End time</span>
+                <input name="end_time" type="time" required>
+              </label>
+              <label class="form-field">
+                <span>Status</span>
+                <select name="status">
+                  <option value="scheduled">Scheduled</option>
+                  <option value="rescheduled">Rescheduled</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </label>
+            </div>
+            <label class="form-field">
+              <span>Location or virtual meeting link (optional)</span>
+              <input name="location" type="text" maxlength="300">
+            </label>
+            <label class="form-field">
+              <span>Participants (optional; separate names with commas)</span>
+              <input name="participants" type="text" maxlength="3000">
+            </label>
+            <label class="form-field">
+              <span>Related tasks</span>
+              <select name="related_task_ids" multiple size="4" aria-describedby="meeting-task-help"></select>
+              <small id="meeting-task-help">Select existing tasks to connect them to this meeting.</small>
+            </label>
+            <label class="form-field">
+              <span>Description (optional)</span>
+              <textarea name="description" rows="3" maxlength="2000"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Agenda (optional)</span>
+              <textarea name="agenda" rows="4" maxlength="4000"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Preparation notes (optional)</span>
+              <textarea name="preparation_notes" rows="3" maxlength="4000"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Follow-up actions (optional; one action per line)</span>
+              <textarea name="follow_up_actions" rows="4" maxlength="4000"></textarea>
+              <small>Each action can be added to My Tasks after the meeting. No deadline is invented.</small>
+            </label>
+            <p class="form-message" id="meeting-form-status" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save meeting</button>
+              <button class="secondary-button" id="meeting-dialog-cancel" type="button">Cancel</button>
+            </div>
+          </form>
+        </dialog>
+
+        <dialog class="record-dialog operational-dialog" id="operational-dialog" aria-labelledby="operational-dialog-title">
+          <form class="record-dialog-form" id="operational-form">
+            <div class="task-dialog-heading">
+              <div>
+                <p class="eyebrow">YOUR DEPARTMENT'S PLAN</p>
+                <h2 id="operational-dialog-title">Add operational activity</h2>
+              </div>
+              <button class="dialog-close" id="operational-dialog-close" type="button" aria-label="Close activity form">×</button>
+            </div>
+            <div class="operational-form-grid">
+              <label class="form-field">
+                <span>Plan year <span aria-hidden="true">*</span></span>
+                <input name="plan_year" type="number" min="2000" max="2100" step="1" required>
+              </label>
+              <label class="form-field">
+                <span>Activity code (optional)</span>
+                <input name="activity_code" type="text" maxlength="80">
+              </label>
+            </div>
+            <label class="form-field">
+              <span>Activity title <span aria-hidden="true">*</span></span>
+              <input name="title" type="text" maxlength="200" required>
+            </label>
+            <label class="form-field">
+              <span>Strategic objective (optional)</span>
+              <textarea name="strategic_objective" rows="2" maxlength="1000"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Operational objective (optional)</span>
+              <textarea name="operational_objective" rows="2" maxlength="1000"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Activity description (optional)</span>
+              <textarea name="description" rows="3" maxlength="3000"></textarea>
+            </label>
+            <div class="operational-form-grid">
+              <label class="form-field">
+                <span>Responsible department (optional)</span>
+                <input name="responsible_department" type="text" maxlength="200">
+              </label>
+              <label class="form-field">
+                <span>Individual responsibility (optional)</span>
+                <input name="responsibility" type="text" maxlength="1000">
+              </label>
+              <label class="form-field">
+                <span>Target date (optional)</span>
+                <input name="target_date" type="date">
+              </label>
+              <label class="form-field">
+                <span>Status</span>
+                <select name="status">
+                  <option value="not_started">Not started</option>
+                  <option value="in_progress">In progress</option>
+                  <option value="on_hold">On hold</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Progress source</span>
+                <select name="progress_mode">
+                  <option value="manual">Manual update</option>
+                  <option value="linked_tasks">Roll up from linked tasks</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Manual completion percentage</span>
+                <input name="completion_percent" type="number" min="0" max="100" step="1" value="0">
+                <small>Used only when progress source is manual.</small>
+              </label>
+            </div>
+            <label class="form-field">
+              <span>Performance indicators / KPIs (optional; one per line)</span>
+              <textarea name="performance_indicators" rows="3" maxlength="5000"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Expected outputs (optional; one per line)</span>
+              <textarea name="expected_outputs" rows="3" maxlength="5000"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Deliverables (optional; one per line)</span>
+              <textarea name="deliverables" rows="3" maxlength="5000"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Supporting information (optional)</span>
+              <textarea name="supporting_information" rows="3" maxlength="4000"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Source reference (optional)</span>
+              <input name="source_reference" type="text" maxlength="300">
+              <small>Enter the document or source details you supplied; the application does not verify them.</small>
+            </label>
+            <p class="form-message" id="operational-form-status" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save activity</button>
+              <button class="secondary-button" id="operational-dialog-cancel" type="button">Cancel</button>
+            </div>
+          </form>
+        </dialog>
+
+        <footer class="page-footer">
+          <span>My Work Assistant AI</span>
+          <span>Personal productivity workspace</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

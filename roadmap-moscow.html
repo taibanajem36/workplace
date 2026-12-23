@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Work Assistant AI | Product Roadmap</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #202a3b;
+      background: #f5f7fb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1440px; margin: auto; padding: 48px 56px 36px; }
+    .eyebrow, .label, .phase-name, .priority, .measure-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    .eyebrow { color: #4a5ed8; margin: 0 0 12px; }
+    header { display: flex; justify-content: space-between; align-items: end; gap: 30px; border-bottom: 1px solid #dfe4ee; padding-bottom: 28px; }
+    h1 { margin: 0; font-size: 38px; line-height: 1.1; }
+    .subtitle { max-width: 700px; margin: 12px 0 0; color: #59667b; line-height: 1.5; }
+    .brand { color: #59667b; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .brand strong { color: #4a5ed8; }
+    .align { display: grid; grid-template-columns: 1.15fr 2fr; gap: 36px; padding: 28px 0; border-bottom: 1px solid #dfe4ee; }
+    .label { color: #167f78; margin: 0 0 9px; }
+    .vision { margin: 0; font-size: 19px; line-height: 1.4; font-weight: 700; }
+    .goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .goal { border-left: 2px solid #d6dcf8; padding-left: 13px; }
+    .goal strong { display: block; font-size: 13px; line-height: 1.35; }
+    .goal span { display: block; margin-top: 5px; color: #59667b; font-size: 12px; line-height: 1.4; }
+    .roadmap-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 30px 0 16px; }
+    h2 { margin: 0; font-size: 21px; }
+    .roadmap-heading p { margin: 0; color: #59667b; font-size: 12px; }
+    .moscow-note { margin: -6px 0 16px; color: #59667b; font-size: 12px; line-height: 1.5; }
+    .moscow-note strong { color: #202a3b; }
+    .phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .phase { min-width: 0; }
+    .phase-header { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 3px solid #4a5ed8; }
+    .phase.next .phase-header { border-color: #167f78; }
+    .phase.later .phase-header { border-color: #8d98aa; }
+    .phase-name { color: #4a5ed8; font-size: 13px; }
+    .next .phase-name { color: #167f78; }
+    .later .phase-name { color: #59667b; }
+    .phase-description { color: #59667b; font-size: 12px; }
+    .items { display: grid; gap: 10px; padding-top: 12px; }
+    article { background: #fff; border: 1px solid #e4e8f0; border-radius: 6px; padding: 15px 16px; }
+    .priority { color: #4a5ed8; margin: 0 0 7px; }
+    .should { color: #167f78; }
+    .could { color: #59667b; }
+    .wont { color: #815d3c; }
+    h3 { margin: 0; font-size: 15px; line-height: 1.3; }
+    article p { margin: 7px 0 0; color: #59667b; font-size: 12px; line-height: 1.45; }
+    .measure { border-top: 1px solid #edf0f5; padding-top: 8px; }
+    .measure-label { color: #167f78; margin-right: 5px; font-size: 10px; }
+    .deferred { background: #f9fafc; border-style: dashed; }
+    .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px; padding-top: 21px; border-top: 1px solid #dfe4ee; }
+    .bottom h2 { font-size: 15px; margin-bottom: 8px; }
+    .bottom p { margin: 0; color: #59667b; font-size: 12px; line-height: 1.5; }
+    .bottom strong { color: #202a3b; }
+    footer { margin-top: 20px; color: #697589; font-size: 11px; line-height: 1.5; }
+    @media (max-width: 800px) {
+      main { padding: 28px 20px; }
+      header { align-items: start; flex-direction: column; gap: 12px; }
+      h1 { font-size: 30px; }
+      .align { grid-template-columns: 1fr; gap: 20px; }
+      .phases { grid-template-columns: 1fr; gap: 24px; }
+      .bottom { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .goals { grid-template-columns: 1fr; }
+      .roadmap-heading { align-items: start; flex-direction: column; gap: 6px; }
+    }
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      main { max-width: none; padding: 0; }
+      header { padding-bottom: 14px; }
+      h1 { font-size: 28px; }
+      .align { padding: 15px 0; }
+      .roadmap-heading { margin: 15px 0 10px; }
+      .items { gap: 7px; padding-top: 8px; }
+      article { padding: 10px 12px; break-inside: avoid; }
+      article p { margin-top: 5px; }
+      .bottom { margin-top: 14px; padding-top: 12px; }
+      footer { margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Product direction</p>
+        <h1>From planning to progress</h1>
+        <p class="subtitle">A roadmap for a dependable work assistant that keeps people in control.</p>
+      </div>
+      <div class="brand">MY WORK ASSISTANT <strong>AI</strong></div>
+    </header>
+
+    <section class="align" aria-labelledby="vision-heading">
+      <div>
+        <p class="label" id="vision-heading">Our vision</p>
+        <p class="vision">Help employees plan and complete work confidently, with AI they can review and control.</p>
+      </div>
+      <div>
+        <p class="label">Goals</p>
+        <div class="goals" aria-label="Product goals">
+          <div class="goal"><strong>Deliver work on time</strong><span>On-time completion rate</span></div>
+          <div class="goal"><strong>Make AI genuinely useful</strong><span>AI suggestion adoption</span></div>
+          <div class="goal"><strong>Be dependable and useful</strong><span>Active use and application reliability</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="roadmap-heading">
+      <div class="roadmap-heading"><h2 id="roadmap-heading">The roadmap</h2><p>Sequence reflects priority, not fixed delivery dates.</p></div>
+      <p class="moscow-note"><strong>MoSCoW approach:</strong> Must Have, Should Have, Could Have, and Won't Have for Now.</p>
+      <div class="phases">
+        <section class="phase now" aria-labelledby="now-heading">
+          <div class="phase-header"><span class="phase-name" id="now-heading">Now</span><span class="phase-description">Organise work with confidence</span></div>
+          <div class="items">
+            <article>
+              <p class="priority">Must have</p>
+              <h3>Task priorities and deadlines</h3>
+              <p>Improve prioritisation and deadline tracking so employees can focus on the right work at the right time.</p>
+              <p class="measure"><span class="measure-label">Success measure</span>On-time completion rate.</p>
+            </article>
+            <article>
+              <p class="priority">Must have</p>
+              <h3>Scheduling and conflict guidance</h3>
+              <p>Improve planning around meetings, holidays and leave.</p>
+              <p class="measure"><span class="measure-label">Success measure</span>Conflicts resolved in pilot tests.</p>
+            </article>
+          </div>
+        </section>
+        <section class="phase next" aria-labelledby="next-heading">
+          <div class="phase-header"><span class="phase-name" id="next-heading">Next</span><span class="phase-description">Connect work and plans</span></div>
+          <div class="items">
+            <article>
+              <p class="priority should">Should have</p>
+              <h3>Links to organisational goals</h3>
+              <p>Make connections between tasks, meetings and departmental responsibilities clearer.</p>
+              <p class="measure"><span class="measure-label">Success measure</span>Active use and pilot feedback.</p>
+            </article>
+            <article>
+              <p class="priority should">Should have</p>
+              <h3>AI plan review and manual planning</h3>
+              <p>Keep employees in control and support planning when AI is unavailable.</p>
+              <p class="measure"><span class="measure-label">Success measure</span>AI suggestion adoption and application reliability during AI outages.</p>
+            </article>
+          </div>
+        </section>
+        <section class="phase later" aria-labelledby="later-heading">
+          <div class="phase-header"><span class="phase-name" id="later-heading">Later</span><span class="phase-description">Deepen useful insights</span></div>
+          <div class="items">
+            <article>
+              <p class="priority could">Could have</p>
+              <h3>Productivity insights and reporting</h3>
+              <p>Make progress, goals and work updates easier to review.</p>
+              <p class="measure"><span class="measure-label">Success measure</span>Active use and pilot feedback.</p>
+            </article>
+            <article class="deferred">
+              <p class="priority wont">Won't have for now &middot; Not scheduled</p>
+              <h3>Shared team workspaces</h3>
+              <p>Defer collaboration until authentication, access control and multi-user needs are defined.</p>
+              <p class="measure"><span class="measure-label">Revisit when</span>Security and team requirements are agreed.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="bottom" aria-label="Roadmap trade-offs">
+      <div><h2>Trade-off 01</h2><p><strong>Control over speed.</strong> Human approval adds a step, but prevents AI proposals from changing schedules without consent.</p></div>
+      <div><h2>Trade-off 02</h2><p><strong>Core planning before richer insights.</strong> Prioritising tasks and scheduling delays reporting improvements, but addresses immediate daily needs first.</p></div>
+    </section>
+    <footer>KPI targets should be set after a baseline. The current session-only app needs pilot tracking or additional measurement.</footer>
+  </main>
+</body>
+</html>

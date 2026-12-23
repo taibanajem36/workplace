@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workplace Implementation | My Work Assistant AI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #202a3b;
+      background: #f5f7fb;
+      --ink: #202a3b;
+      --muted: #59667b;
+      --primary: #4a5ed8;
+      --accent: #167f78;
+      --border: #e4e8f0;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; background: #f5f7fb; }
+    main { width: min(100%, calc(100vh * 16 / 9)); max-width: 1600px; aspect-ratio: 16 / 9; margin: auto; padding: 38px 56px 30px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 22px; border-bottom: 1px solid #dfe4ee; }
+    .eyebrow, .label { margin: 0 0 9px; color: var(--accent); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    h1 { margin: 0; font-size: 36px; line-height: 1.15; }
+    .subtitle { margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; font-weight: 750; white-space: nowrap; }
+    .brand-mark { display: grid; width: 38px; aspect-ratio: 1; place-items: center; border-radius: 10px; color: #fff; background: var(--primary); font-size: 11px; font-weight: 800; }
+    .brand strong { color: var(--primary); }
+    .intro { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin: 25px 0 17px; }
+    h2 { margin: 0; font-size: 20px; }
+    .intro p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .step { min-width: 0; padding: 16px 17px; border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: 6px; background: #fff; box-shadow: 0 12px 34px rgb(34 49 83 / 6%); }
+    .step:nth-child(even) { border-top-color: var(--accent); }
+    .step-heading { display: flex; align-items: center; gap: 10px; }
+    .number { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; border-radius: 50%; color: #fff; background: var(--primary); font-size: 11px; font-weight: 800; }
+    .step:nth-child(even) .number { background: var(--accent); }
+    h3 { margin: 0; font-size: 15px; line-height: 1.3; }
+    .step p { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .outcome { display: grid; grid-template-columns: 1fr 3fr; align-items: center; gap: 24px; margin-top: 24px; padding-top: 18px; border-top: 1px solid #dfe4ee; }
+    .outcome h2 { font-size: 17px; line-height: 1.35; }
+    .outcome p:last-child { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .outcome strong { color: var(--ink); }
+    @media (max-width: 900px) {
+      main { width: 100%; aspect-ratio: auto; padding: 30px 20px; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .outcome { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 600px) {
+      header, .intro { align-items: flex-start; flex-direction: column; }
+      h1 { font-size: 30px; }
+      .brand { white-space: normal; }
+      .intro { gap: 6px; }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 10mm; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      main { width: 100%; max-width: none; aspect-ratio: auto; padding: 0; }
+      .step { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">From prototype to workplace</p>
+        <h1>Workplace implementation</h1>
+        <p class="subtitle">A practical route to introducing My Work Assistant AI at work.</p>
+      </div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">MW</span><span>MY WORK ASSISTANT <strong>AI</strong></span></div>
+    </header>
+
+    <section aria-labelledby="steps-heading">
+      <div class="intro"><h2 id="steps-heading">The implementation steps</h2><p>Proposed sequence, subject to workplace requirements and approvals.</p></div>
+      <ol class="steps">
+        <li class="step"><div class="step-heading"><span class="number" aria-hidden="true">01</span><h3>Agree on requirements</h3></div><p>Identify users, needs, data and an accountable app owner.</p></li>
+        <li class="step"><div class="step-heading"><span class="number" aria-hidden="true">02</span><h3>Get security and privacy approval</h3></div><p>Assess risks, workplace policies and what can be shared with Groq.</p></li>
+        <li class="step"><div class="step-heading"><span class="number" aria-hidden="true">03</span><h3>Prepare for production</h3></div><p>Secure deployment, strengthen authentication and add monitoring.</p></li>
+        <li class="step"><div class="step-heading"><span class="number" aria-hidden="true">04</span><h3>Decide on data storage</h3></div><p>If records must persist, introduce a secure database and backups.</p></li>
+        <li class="step"><div class="step-heading"><span class="number" aria-hidden="true">05</span><h3>Run a small pilot</h3></div><p>Test with a limited group and approved data; resolve issues and gather feedback.</p></li>
+        <li class="step"><div class="step-heading"><span class="number" aria-hidden="true">06</span><h3>Train and launch</h3></div><p>Guide employees on using the app, reviewing AI suggestions and reporting issues.</p></li>
+        <li class="step"><div class="step-heading"><span class="number" aria-hidden="true">07</span><h3>Monitor and improve</h3></div><p>Review security, reliability, adoption and user feedback regularly.</p></li>
+      </ol>
+    </section>
+
+    <section class="outcome" aria-labelledby="outcome-heading">
+      <div><p class="label">Before rollout</p><h2 id="outcome-heading">Ready for the workplace</h2></div>
+      <p><strong>Today:</strong> The app is a local-use prototype. Complete the necessary improvements and obtain workplace approvals before deploying it to employees.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposed Cloud Architecture | My Work Assistant AI</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #202a3b; background: #f5f7fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1440px; margin: auto; padding: 38px 48px; }
+    header { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-bottom: 22px; border-bottom: 1px solid #dfe4ee; }
+    h1 { margin: 0; font-size: 34px; line-height: 1.15; }
+    .eyebrow, .tag, .section-label { margin: 0; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    .eyebrow { color: #4a5ed8; margin-bottom: 9px; }
+    .subtitle { margin: 9px 0 0; color: #59667b; font-size: 14px; line-height: 1.5; }
+    .brand { white-space: nowrap; color: #59667b; font-size: 12px; font-weight: 800; }
+    .brand strong { color: #4a5ed8; }
+    .notice { margin: 20px 0 24px; padding: 12px 15px; border-left: 3px solid #167f78; background: #e8f5f2; color: #315d58; font-size: 12px; line-height: 1.5; }
+    .notice strong { color: #174e48; }
+    .section-label { color: #59667b; margin-bottom: 13px; }
+    .architecture, .lower { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1.12fr) 64px minmax(0, 1fr); align-items: stretch; }
+    .panel { min-width: 0; overflow: hidden; border: 1px solid #e4e8f0; border-radius: 8px; background: #fff; box-shadow: 0 8px 26px rgb(34 49 83 / 5%); }
+    .panel-head { display: flex; gap: 12px; align-items: center; padding: 16px 18px; background: #edf0fc; }
+    .frontend .panel-head { background: #e8f5f2; }
+    .database .panel-head { background: #eaf3f8; }
+    .icon { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 8px; background: #4a5ed8; color: #fff; }
+    .frontend .icon { background: #167f78; }
+    .database .icon { background: #316d91; }
+    .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tag { color: #59667b; font-size: 10px; }
+    .database-subheading { margin: 3px 0 0; color: #59667b; font-size: 11px; }
+    h2 { margin: 4px 0 0; font-size: 18px; line-height: 1.2; }
+    .panel-body { padding: 14px 18px 18px; }
+    .illustration { display: grid; place-items: center; height: 90px; margin-bottom: 11px; overflow: hidden; border-radius: 5px; background: #f0f2fd; }
+    .frontend .illustration { background: #edf8f6; }
+    .database .illustration { background: #eef6fa; }
+    .illustration svg { display: block; width: 100%; max-width: 230px; height: 100%; }
+    .description { min-height: 40px; margin: 0 0 12px; color: #59667b; font-size: 13px; line-height: 1.5; }
+    .details { border-top: 1px solid #edf0f5; padding-top: 10px; }
+    .details p { margin: 0 0 8px; color: #59667b; font-size: 12px; line-height: 1.4; }
+    .details p:last-child { margin-bottom: 0; }
+    .details strong { color: #202a3b; }
+    .connection { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 0 5px; text-align: center; }
+    .connection .line { width: 100%; height: 3px; background: #4a5ed8; position: relative; }
+    .connection .line::before, .connection .line::after { content: ""; position: absolute; top: -5px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+    .connection .line::before { left: 0; border-right: 8px solid #4a5ed8; }
+    .connection .line::after { right: 0; border-left: 8px solid #4a5ed8; }
+    .connection span { color: #59667b; font-size: 10px; font-weight: 700; line-height: 1.3; }
+    .ai-column { grid-column: 3; }
+    .vertical-link { width: 3px; height: 34px; margin: auto; background: #4a5ed8; position: relative; }
+    .vertical-link::before, .vertical-link::after { content: ""; position: absolute; left: -5px; border-left: 6px solid transparent; border-right: 6px solid transparent; }
+    .vertical-link::before { top: 0; border-bottom: 8px solid #4a5ed8; }
+    .vertical-link::after { bottom: 0; border-top: 8px solid #4a5ed8; }
+    .ai { border: 1px solid #dce1fa; border-radius: 8px; padding: 14px 17px; background: #edf0fc; }
+    .ai-top { display: flex; align-items: center; gap: 12px; }
+    .ai h2 { font-size: 16px; }
+    .ai p { margin: 8px 0 0; color: #59667b; font-size: 12px; line-height: 1.45; }
+    .bottom { display: grid; grid-template-columns: 1fr; gap: 32px; border-top: 1px solid #dfe4ee; margin-top: 22px; padding-top: 20px; }
+    .bottom h2 { margin: 0 0 12px; font-size: 16px; }
+    .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; }
+    .step { display: flex; align-items: start; gap: 9px; color: #59667b; font-size: 12px; line-height: 1.4; }
+    .number { display: grid; place-items: center; width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%; color: #fff; background: #4a5ed8; font-size: 11px; font-weight: 800; }
+    .step:nth-child(even) .number { background: #167f78; }
+    .step strong { color: #202a3b; }
+    footer { margin-top: 15px; color: #697589; font-size: 11px; line-height: 1.5; }
+    @media (max-width: 900px) {
+      main { padding: 26px 20px; }
+      header { align-items: start; flex-direction: column; gap: 12px; }
+      h1 { font-size: 28px; }
+      .architecture, .lower { grid-template-columns: 1fr; }
+      .description { min-height: 0; }
+      .connection { min-height: 46px; gap: 2px; }
+      .connection .line { width: 3px; height: 18px; }
+      .connection .line::before, .connection .line::after { left: -5px; right: auto; border: 6px solid transparent; }
+      .connection .line::before { top: -5px; border-bottom: 8px solid #4a5ed8; }
+      .connection .line::after { top: auto; bottom: -5px; border-top: 8px solid #4a5ed8; }
+      .ai-column { grid-column: 1; }
+      .ai-column::before { content: "FLASK BACKEND / GROQ CONNECTION"; display: block; padding: 18px 0 8px; color: #59667b; font-size: 10px; font-weight: 800; text-align: center; }
+      .vertical-link { display: none; }
+      .bottom { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 500px) { .steps { grid-template-columns: 1fr; } }
+    @media print {
+      @page { size: landscape; margin: 9mm; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      main { max-width: none; padding: 0; }
+      header { padding-bottom: 10px; }
+      h1 { font-size: 27px; }
+      .notice { margin: 10px 0; padding: 8px 12px; }
+      .panel-head { padding: 9px 14px; }
+      .panel-body { padding: 8px 14px; }
+      .illustration { height: 62px; margin-bottom: 5px; }
+      .description { min-height: 0; margin-bottom: 6px; }
+      .details { padding-top: 6px; }
+      .details p { margin-bottom: 4px; }
+      .vertical-link { height: 24px; }
+      .ai { padding: 8px 14px; }
+      .bottom { margin-top: 10px; padding-top: 10px; }
+      .bottom h2 { margin-bottom: 7px; }
+      .steps { gap: 6px 12px; }
+      footer { margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01M12 6.5h5M12 17.5h5"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></symbol>
+    <symbol id="sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <div><p class="eyebrow">Future design concept</p><h1>System Architecture</h1><p class="subtitle">A proposed way to retain work records while keeping employees in control of AI.</p></div>
+      <div class="brand">MY WORK ASSISTANT <strong>AI</strong></div>
+    </header>
+    <p class="notice"><strong>Proposed, not currently implemented.</strong> The existing app uses temporary in-memory records and has no database. This diagram illustrates a possible future design.</p>
+    <section aria-labelledby="architecture-heading">
+      <p class="section-label" id="architecture-heading">Application components and data flow</p>
+      <div class="architecture">
+        <article class="panel frontend">
+          <div class="panel-head"><div class="icon" aria-hidden="true"><svg><use href="#monitor"/></svg></div><div><p class="tag">Employee's browser</p><h2>Frontend</h2></div></div>
+          <div class="panel-body">
+            <div class="illustration" aria-hidden="true"><svg viewBox="0 0 230 100" xmlns="http://www.w3.org/2000/svg"><rect x="39" y="9" width="152" height="74" rx="7" fill="#fff" stroke="#167f78" stroke-width="2"/><path d="M40 25h150" stroke="#cce8e2"/><circle cx="50" cy="17" r="2" fill="#167f78"/><circle cx="57" cy="17" r="2" fill="#8ac9bd"/><circle cx="64" cy="17" r="2" fill="#c6e6e0"/><rect x="49" y="33" width="35" height="39" rx="3" fill="#def2ee"/><rect x="91" y="33" width="40" height="16" rx="3" fill="#e9edfc"/><rect x="137" y="33" width="43" height="16" rx="3" fill="#def2ee"/><rect x="91" y="55" width="89" height="4" rx="2" fill="#cad4e4"/><rect x="91" y="64" width="60" height="4" rx="2" fill="#dbe2ed"/><path d="M104 83v7m22-7v7m-32 0h42" stroke="#167f78" stroke-width="2" stroke-linecap="round"/></svg></div>
+            <p class="description">Employees use the existing HTML, CSS and JavaScript interface.</p>
+            <div class="details"><p><strong>Manage:</strong> Tasks, meetings, leave and plans.</p><p><strong>Review:</strong> AI suggestions and reports.</p></div>
+          </div>
+        </article>
+        <div class="connection" aria-label="Frontend and backend exchange requests and responses"><div class="line"></div><span>Requests<br>&amp; responses</span></div>
+        <article class="panel backend">
+          <div class="panel-head"><div class="icon" aria-hidden="true"><svg><use href="#server"/></svg></div><div><p class="tag">Application service</p><h2>Flask backend</h2></div></div>
+          <div class="panel-body">
+            <div class="illustration" aria-hidden="true"><svg viewBox="0 0 230 100" xmlns="http://www.w3.org/2000/svg"><rect x="62" y="10" width="106" height="22" rx="5" fill="#4a5ed8"/><rect x="62" y="39" width="106" height="22" rx="5" fill="#6678df"/><rect x="62" y="68" width="106" height="22" rx="5" fill="#3446b8"/><circle cx="75" cy="21" r="3" fill="#8fe1c5"/><circle cx="75" cy="50" r="3" fill="#8fe1c5"/><circle cx="75" cy="79" r="3" fill="#8fe1c5"/><path d="M89 21h53M89 50h53M89 79h53" stroke="#cbd4ff" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <p class="description">Python routes and services validate requests and coordinate work records.</p>
+            <div class="details"><p><strong>Data:</strong> Read and update records through a database connection.</p><p><strong>AI:</strong> Call Groq from the backend using a protected key.</p></div>
+          </div>
+        </article>
+        <div class="connection" aria-label="Backend reads and writes to the cloud database over an encrypted connection"><div class="line"></div><span>Read &amp; write<br>over TLS</span></div>
+        <article class="panel database">
+          <div class="panel-head"><div class="icon" aria-hidden="true"><svg><use href="#database"/></svg></div><div><p class="tag">Cloud persistent data</p><h2>Database</h2><p class="database-subheading">(Proposed)</p></div></div>
+          <div class="panel-body">
+            <div class="illustration" aria-hidden="true"><svg viewBox="0 0 230 100" xmlns="http://www.w3.org/2000/svg"><path d="M74 32c-1-12 8-21 20-21 8 0 15 4 19 11 4-2 8-3 12-3 12 0 22 9 23 21 9 0 16 7 16 16H67c-7 0-13-5-13-12s6-12 13-12h7Z" fill="#cce6f3"/><path d="M79 51v26c0 7 16 12 36 12s36-5 36-12V51" fill="#316d91"/><ellipse cx="115" cy="51" rx="36" ry="12" fill="#7db8d4"/><path d="M79 65c0 7 16 12 36 12s36-5 36-12" fill="none" stroke="#cce6f3" stroke-width="2"/></svg></div>
+            <p class="description">A managed cloud database could retain records across app restarts.</p>
+            <div class="details"><p><strong>Records:</strong> Tasks, schedules, meetings, leave and goals.</p><p><strong>Protection:</strong> Encryption, restricted access and backups.</p></div>
+          </div>
+        </article>
+      </div>
+      <div class="lower"><div class="ai-column"><div class="vertical-link" aria-label="Flask backend exchanges requests and responses with Groq"></div><article class="ai"><div class="ai-top"><div class="icon" aria-hidden="true"><svg><use href="#sparkles"/></svg></div><div><p class="tag">External service</p><h2>Groq AI API</h2></div></div><p>Flask sends relevant context and receives suggestions or drafts; employees remain responsible for review.</p></article></div></div>
+    </section>
+    <section class="bottom" aria-label="Data flow">
+      <div><h2>Flow at a glance</h2><div class="steps"><div class="step"><span class="number">1</span><span><strong>Employee</strong> enters or reviews work in the browser.</span></div><div class="step"><span class="number">2</span><span><strong>Flask</strong> validates requests and reads or saves records.</span></div><div class="step"><span class="number">3</span><span><strong>Cloud database</strong> retains the supported records.</span></div><div class="step"><span class="number">4</span><span><strong>Groq</strong> responds to AI requests; the employee reviews suggestions.</span></div></div></div>
+    </section>
+    <footer>Concept only. Document attachments and chat remain temporary in this proposed version; no cloud object storage is assumed. The browser does not connect directly to the database or Groq.</footer>
+  </main>
+</body>
+</html>
